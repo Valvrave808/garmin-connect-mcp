@@ -28,11 +28,14 @@ def main() -> None:
     email = input("Garmin email: ")
     password = getpass.getpass("Password: ")
 
+    is_cn = os.getenv("GARMIN_IS_CN", "true").strip().lower() == "true"
+    print(f"Garmin region: {'China (garmin.cn)' if is_cn else 'Global (garmin.com)'}")
     print("\nLogging in...")
     client = Garmin(
         email=email,
         password=password,
         prompt_mfa=lambda: input("MFA / 2FA code: "),
+        is_cn=is_cn,
     )
     client.login()
 
